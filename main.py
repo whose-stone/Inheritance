@@ -43,15 +43,19 @@ class Car(Automobile):
     def __init__(self, make, year, price, doors):
         Automobile.__init__(self, make, year, price)
         self.auto_doors = doors
-    
+        catalog_number = len(car_list) + 1
+        car_list.append([catalog_number,make, year, price, doors])
+
     def set_doors(self, doors):
         self.auto_doors = doors
 
     def get_doors(self):
         return self.auto_doors
     
-    car_list.append(make, year, price, doors)
-    
+    def remove_car():
+        catno = input("What is the catalog number of the car you wish to remove?")
+        car_list.pop(int(catno)-1)
+        print(f"Car at catalog number {catno} has been removed.")
     
 
 #subclass: Truck
@@ -60,6 +64,8 @@ class Truck(Automobile):
     def __init__(self, make, year, price, drive_type):
         Automobile.__init__(self, make, year, price)
         self.auto_drive_type = drive_type
+        catalog_number = len(truck_list) + 1
+        truck_list.append([catalog_number,make, year, price, drive_type])
 
     def set_drive_type(self, drive_type):
         self.auto_drive_type = drive_type
@@ -67,11 +73,10 @@ class Truck(Automobile):
     def get_drive_type(self):
         return self.auto_drive_type
     
-    def add_truck(self):
-        self.catno = len(truck_list)
-        truck_list.append(make, year, price, drive_type, catno)
-    
     def remove_truck():
+        catno = input("What is the catalog number of the truck you wish to remove?")
+        truck_list.pop(int(catno)-1)
+        print(f"Truck at catalog number {catno} has been removed.")
 
 #subclass: SUV
 class SUV(Automobile):
@@ -79,6 +84,8 @@ class SUV(Automobile):
     def __init__(self, make, year, price, pass_cap):
         Automobile.__init__(self, make, year, price)
         self.auto_pass_cap = pass_cap
+        catalog_number = len(suv_list) + 1
+        suv_list.append([catalog_number,make, year, price, pass_cap])
 
     def set_pass_cap(self, pass_cap):
         self.auto_pass_cap = pass_cap
@@ -86,46 +93,38 @@ class SUV(Automobile):
     def get_pass_cap(self):
         return self.auto_pass_cap
     
-    def add_suv(self):
+    def remove_suv():
+        catno = input("What is the catalog number of the SUV you wish to remove?")
+        suv_list.pop(int(catno)-1)
+        print(f"SUV at catalog number {catno} has been removed.")
         
 
 
 def main():
-    #add a 2020 BMW price $20,000 with 4 doors
-    #add a 2021 Toyota price $15,000 with 4-wheel drive
-    #add a 2023 Ford price $40,000 with 6 passenger capacity
 
-    #hard-coded
     car1 = Car('BMW', 2020, 20000, 4)
+    car2 = Car('Toyota', 2014, 25000, 4)
+
     truck1 = Truck('Toyota', 2021, 15000, '4WD')
+    truck2 = Truck('Ford', 2006, 5000, '2WD')
+    truck3 = Truck('Chevy', 2021, 15000, '4WD')
 
-    #user input
-    make = input('Enter SUV manufacturer: ')
-    year = int(input('Enter SUV year: '))
-    price = float(input('Enter SUV price: $'))
-    cap = int(input('Enter SUV passenger capacity: '))
+    suv1 = SUV('Hyundai', 2013, 1200, 6)
+    suv2 = SUV('Lexus', 2025, 76000, 7)
 
-    suv1 = SUV(make, year, price, cap)
 
-    #print data
-    print('\nCar Inventory\n')
-    print('Make:', car1.get_make())
-    print('Year:', car1.get_year())
-    print('Doors:', car1.get_doors())
+    print(car_list)
 
-    print()
+    print(truck_list)
+    print(suv_list)
 
-    print('Make:', truck1.get_make())
-    print('Year:', truck1.get_year())
-    print('Price:', truck1.get_price())
-    print('Drivetrain:', truck1.get_drive_type())
+    Car.remove_car()
+    Truck.remove_truck()
+    SUV.remove_suv()
 
-    print()
-
-    print('Make:', suv1.get_make())
-    print('Year:', suv1.get_year())
-    print('Price:', suv1.get_price())
-    print('Passenger Capacity:', suv1.get_pass_cap())
+    print(car_list)
+    print(truck_list)
+    print(suv_list)
 
 main()
     
