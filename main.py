@@ -1,3 +1,10 @@
+
+ #Car Dealership Inventory Tool for CSC 500 Week 11
+
+car_list = []
+truck_list = []
+suv_list = []
+
 #Superclass
 class Automobile:
 
@@ -6,6 +13,7 @@ class Automobile:
         self.auto_make = make
         self.auto_year = year
         self.auto_price = price
+
 
     #setters: set, or assign values to variables in methods (this was backwards in the video)
     def set_make(self, make):
@@ -38,9 +46,13 @@ class Car(Automobile):
     
     def set_doors(self, doors):
         self.auto_doors = doors
-    
+
     def get_doors(self):
         return self.auto_doors
+    
+    car_list.append(make, year, price, doors)
+    
+    
 
 #subclass: Truck
 class Truck(Automobile):
@@ -54,6 +66,12 @@ class Truck(Automobile):
     
     def get_drive_type(self):
         return self.auto_drive_type
+    
+    def add_truck(self):
+        self.catno = len(truck_list)
+        truck_list.append(make, year, price, drive_type, catno)
+    
+    def remove_truck():
 
 #subclass: SUV
 class SUV(Automobile):
@@ -67,6 +85,10 @@ class SUV(Automobile):
 
     def get_pass_cap(self):
         return self.auto_pass_cap
+    
+    def add_suv(self):
+        
+
 
 def main():
     #add a 2020 BMW price $20,000 with 4 doors
