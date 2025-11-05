@@ -1,5 +1,5 @@
 
- #Car Dealership Inventory Tool for CSC 500 Week 11
+#Car Dealership Inventory Tool for CSC 500 Week 11
 
 car_list = []
 truck_list = []
@@ -53,11 +53,19 @@ class Car(Automobile):
         return self.auto_doors
     
     def remove_car():
-        catno = input("What is the catalog number of the car you wish to remove?")
-        car_list.pop(int(catno)-1)
-        print(f"Car at catalog number {catno} has been removed.")
+        catno = input("What is the catalog number of the car you wish to remove? ")
+        found = False
+        for index, car in enumerate(car_list):
+            if car[0] == int(catno):
+                car_list.pop(index)
+                print(f"Car at catalog number {catno} has been removed.")
+                found = True
+                break
+        if not found:
+            print("Catalog Number not found.")
+        return car_list
+  
     
-
 #subclass: Truck
 class Truck(Automobile):
 
@@ -104,6 +112,8 @@ def main():
 
     car1 = Car('BMW', 2020, 20000, 4)
     car2 = Car('Toyota', 2014, 25000, 4)
+    car3 = Car('Porsche', 2008, 32000, 2)
+    car4 = Car('Honda', 2014, 12000, 4)
 
     truck1 = Truck('Toyota', 2021, 15000, '4WD')
     truck2 = Truck('Ford', 2006, 5000, '2WD')
@@ -114,7 +124,6 @@ def main():
 
 
     print(car_list)
-
     print(truck_list)
     print(suv_list)
 
@@ -125,6 +134,9 @@ def main():
     print(car_list)
     print(truck_list)
     print(suv_list)
+
+    Car.remove_car()
+    print(car_list)
 
 main()
     
